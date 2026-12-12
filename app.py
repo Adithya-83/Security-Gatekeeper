@@ -1,9 +1,9 @@
+import os
 import subprocess
 
-# Intentional security flaws for SAST testing
-API_KEY = "sk-live-1234567890-super-secret"
+# Safe: Secrets should always come from environment variables
+API_KEY = os.getenv("API_KEY")
 
-
-def run_command(user_input):
-    # Dangerous: shell=True allows Command Injection
-    subprocess.call(user_input, shell=True)
+def run_command(message):
+    # Safe: Passing arguments as a list with shell=False prevents Command Injection
+    subprocess.run(["echo", message], check=True)
